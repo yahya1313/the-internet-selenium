@@ -1,6 +1,13 @@
+package com.bua.automation;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.time.Duration;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -8,11 +15,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
-
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-public class LoginTest {
+class LoginTests {
 
     WebDriver driver;
     WebDriverWait wait;
@@ -26,6 +29,7 @@ public class LoginTest {
         driver.get("https://the-internet.herokuapp.com/login");
     }
 
+    // TC_LOGIN_01: valid username + valid password (Valid class)
     @Test
     void validLoginTest() {
 
@@ -52,6 +56,7 @@ public class LoginTest {
         );
     }
 
+    // TC_LOGIN_02: valid username + invalid password (Invalid password class)
     @Test
     void invalidPasswordTest() {
 
@@ -78,6 +83,7 @@ public class LoginTest {
         );
     }
 
+    // TC_LOGIN_03: invalid username + valid password (Invalid username class)
     @Test
     void invalidUsernameTest() {
 
@@ -104,6 +110,7 @@ public class LoginTest {
         );
     }
 
+    // TC_LOGIN_04: empty username + empty password (Empty class)
     @Test
     void emptyFieldsTest() {
 
@@ -131,4 +138,3 @@ public class LoginTest {
         }
     }
 }
-
